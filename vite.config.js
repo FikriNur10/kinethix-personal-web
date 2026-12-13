@@ -5,9 +5,9 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   server: {
     port: 3211,
-    watch: {
-      usePolling: true,
-    },
   },
   plugins: [react()],
+  test: {
+    environment: "jsdom",
+  },
 });
