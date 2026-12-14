@@ -16,5 +16,16 @@ module.exports = {
       'warn',
       { allowConstantExport: true },
     ],
+    // Props come from the static content module, not from untrusted callers;
+    // runtime propTypes checks are also dropped in React 19, so adding the
+    // prop-types package now would be dead weight after the upgrade.
+    'react/prop-types': 'off',
   },
+  overrides: [
+    {
+      // Tailwind loads its config as CommonJS
+      files: ['tailwind.config.js'],
+      env: { node: true },
+    },
+  ],
 }
